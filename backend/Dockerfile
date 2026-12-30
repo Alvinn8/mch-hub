@@ -1,11 +1,13 @@
-FROM eclipse-temurin:25-jdk AS build
+# The jar is platform independent, so always build on the native platform.
+FROM --platform=$BUILDPLATFORM eclipse-temurin:25-jdk AS build
 WORKDIR /app
 COPY gradlew .
 COPY gradle ./gradle
 COPY build.gradle.kts .
 COPY settings.gradle* .
 COPY src ./src
-RUN ./gradlew build
+# Only bootJar, since "build" also creates a second -plain.jar
+RUN ./gradlew bootJar
 
 FROM eclipse-temurin:25-jre
 WORKDIR /app

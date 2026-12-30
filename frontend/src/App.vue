@@ -3,7 +3,7 @@
     <div class="flex align-items-center justify-content-between">
       <router-link to="/" class="flex align-items-center gap-2">
         <span class="pi pi-server text-primary" style="font-size: 1.5rem"></span>
-        <span class="text-lg font-bold">MCH Hub</span>
+        <span class="text-lg font-bold">Mch Hub</span>
       </router-link>
       <div class="text-sm text-500">Future login area</div>
     </div>

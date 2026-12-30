@@ -22,9 +22,6 @@
           style="border: none; width: 100%; height: 100%"
           title="External file manager"
         ></iframe>
-        <div v-else class="p-3 text-500">
-          Provide your file manager URL via env VITE_FILE_VIEWER_BASE.
-        </div>
       </div>
     </div>
   </div>
@@ -50,8 +47,8 @@ const needsAuth = ref(false);
 const repoPath = computed(() => `${props.owner}/${props.repo}`);
 
 const fileViewerUrl = computed(() => {
-  const base = import.meta.env.VITE_FILE_VIEWER_BASE;
-  if (!base || !repoDetails.value) return '';
+  const base = import.meta.env.VITE_FILE_VIEWER_BASE || '/file-manager/';
+  if (!repoDetails.value) return '';
   const repoPath = `${props.owner}/${props.repo}`;
   let url = `${base}?protocol=mch`;
   url += `&repository=${encodeURIComponent(repoPath)}`;

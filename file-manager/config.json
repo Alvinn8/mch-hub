@@ -1,7 +1,7 @@
 {
-    "websocket_url": "ws://localhost:8081",
+    "websocket_url": "/file-manager/backend",
     "branding": {
-        "appName": "MCH Hub File Manager",
+        "appName": "Mch Hub File Manager",
         "title": "File Manager"
     },
     "useNewUiByDefault": true,

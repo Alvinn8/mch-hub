@@ -38,3 +38,8 @@ out/
 
 ### Node ###
 node_modules/
+
+### Docker ###
+/.env
+/docker-compose.override.yml
+/repos/

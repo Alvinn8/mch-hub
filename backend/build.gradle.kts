@@ -6,7 +6,7 @@ plugins {
 
 group = "ca.bkaw.mch"
 version = "0.0.1-SNAPSHOT"
-description = "MCH Hub backend"
+description = "Mch Hub backend"
 
 java {
 	toolchain {
@@ -35,4 +35,9 @@ dependencies {
 
 tasks.withType<Test> {
 	useJUnitPlatform()
+}
+
+// Seed demo data when running locally. The Docker image does not use this profile.
+tasks.named<org.springframework.boot.gradle.tasks.run.BootRun>("bootRun") {
+	systemProperty("spring.profiles.default", "demo")
 }

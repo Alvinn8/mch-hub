@@ -1,63 +1,58 @@
-version: "3.9"
+# Copy this file and .env.example (as .env) to your server. See README.md.
+name: mch-hub
+
 services:
-  db:
-    image: postgres:16-alpine
-    environment:
-      POSTGRES_USER: mchhub
-      POSTGRES_PASSWORD: mchhub
-      POSTGRES_DB: mchhub
-    volumes:
-      - db_data:/var/lib/postgresql/data
+  web:
+    image: ghcr.io/alvinn8/mch-hub-web:${MCH_HUB_VERSION:-latest}
+    restart: unless-stopped
     ports:
-      - "5432:5432"
+      - "${HTTP_BIND:-127.0.0.1:6248}:80"
+    depends_on:
+      - backend
+      - file-manager
+
   backend:
-    build: ./backend
+    image: ghcr.io/alvinn8/mch-hub-backend:${MCH_HUB_VERSION:-latest}
+    restart: unless-stopped
     environment:
       DB_URL: jdbc:postgresql://db:5432/mchhub
       DB_USERNAME: mchhub
-      DB_PASSWORD: mchhub
-    depends_on:
-      - db
-    ports:
-      - "8080:8080"
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     volumes:
-      - /Users/Alvin/Documents/mch/metacraft/:/Users/Alvin/Documents/mch/metacraft/
-  frontend:
-    build:
-      context: ./frontend
-      args:
-        VITE_API_BASE: http://localhost/api
-        VITE_FILE_VIEWER_BASE: http://localhost/file-manager/
+      - type: bind
+        source: ${REPOS_DIR:?Set REPOS_DIR in .env}
+        target: /data/repos
+        bind:
+          # Fail instead of silently creating an empty folder if the source is missing
+          create_host_path: false
+      # Repositories stored in more places? Add as many of these as you need:
+      # - type: bind
+      #   source: /mnt/storage-box/mch
+      #   target: /data/storage-box
+      #   bind:
+      #     create_host_path: false
     depends_on:
-      - backend
-    ports:
-      - "5173:80"
-  file-manager-backend:
-    image: ghcr.io/alvinn8/ftp-client-backend:latest
-    #image: ftp-client-backend-local
-    ports:
-      - "8081:8081"
+      db:
+        condition: service_healthy
+
+  file-manager:
+    image: ghcr.io/alvinn8/mch-hub-file-manager:${MCH_HUB_VERSION:-latest}
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mchhub
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      POSTGRES_DB: mchhub
     volumes:
-      - ./file-manager/extensions/:/app/server/extensions/:ro
-  file-manager-frontend:
-    image: ghcr.io/alvinn8/ftp-client-frontend:latest
-    #image: ftp-client-frontend-local
-    ports:
-      - "9000:80"
-    volumes:
-      - ./file-manager/config.json:/usr/share/nginx/html/config.json:ro
-    depends_on:
-      - file-manager-backend
-  nginx:
-    image: nginx:alpine
-    ports:
-      - "80:80"
-    volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf:ro
-    depends_on:
-      - frontend
-      - backend
-      - file-manager-frontend
-      - file-manager-backend
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U mchhub"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
 volumes:
   db_data:
