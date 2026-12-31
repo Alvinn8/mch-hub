@@ -9,7 +9,8 @@ RUN corepack enable && corepack prepare pnpm@10.12.1 --activate
 COPY frontend/package.json frontend/pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY frontend/ ./
-RUN pnpm run build
+ARG FTP_CLIENT_VERSION
+RUN VITE_FILE_MANAGER_VERSION=$FTP_CLIENT_VERSION pnpm run build
 
 FROM --platform=$BUILDPLATFORM ghcr.io/alvinn8/ftp-client-frontend:${FTP_CLIENT_VERSION} AS file-manager
 

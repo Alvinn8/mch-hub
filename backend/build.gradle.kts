@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "ca.bkaw.mch"
-version = "0.0.1-SNAPSHOT"
+version = "0.0.0" // Placeholder. The version is the git tag.
 description = "Mch Hub backend"
 
 java {
@@ -26,7 +26,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.springframework.boot:spring-boot-starter-security")
 	implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
-	implementation("ca.bkaw.mch:mch:0.1.2-SNAPSHOT")
+	implementation("ca.bkaw.mch:mch:${property("mchVersion")}")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
@@ -35,6 +35,11 @@ dependencies {
 
 tasks.withType<Test> {
 	useJUnitPlatform()
+}
+
+// Lets the application read the library versions
+tasks.processResources {
+	from("gradle.properties")
 }
 
 // Seed demo data when running locally. The Docker image does not use this profile.

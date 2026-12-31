@@ -1,5 +1,5 @@
 import axios, { type AxiosResponse } from 'axios';
-import type { Commit, Organization, Repository, User } from './types';
+import type { Commit, Organization, Repository, User, Version } from './types';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE || '/api'
@@ -31,6 +31,7 @@ const getAuthHeader = (repoPath: string) => {
   return { Authorization: `Basic ${token}` };
 };
 
+export const fetchVersion = (): ApiResponse<Version> => api.get('/version');
 export const fetchUsers = (): ApiResponse<User[]> => api.get('/users');
 export const fetchOrgs = (): ApiResponse<Organization[]> => api.get('/orgs');
 export const fetchUser = (username: string): ApiResponse<User> => api.get(`/users/${username}`);

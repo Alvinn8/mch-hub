@@ -1,5 +1,10 @@
 export type RepoOwnerType = 'user' | 'org';
 
+export interface Version {
+  version: string;
+  mchVersion: string;
+}
+
 export interface User {
   id: number;
   username: string;

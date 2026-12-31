@@ -1,4 +1,7 @@
 spring:
+  config:
+    # Contains the library versions
+    import: classpath:gradle.properties
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/mchhub}
     username: ${DB_USERNAME:mchhub}
@@ -18,5 +21,4 @@ spring:
 server:
   port: ${PORT:8080}
 
-mch:
-  fileViewerBaseUrl: ${FILE_VIEWER_BASE_URL:https://example.com/file-manager}
+mchHubVersion: ${APP_VERSION:dev}
