@@ -15,8 +15,11 @@ java {
 }
 
 repositories {
+	mavenLocal {
+		mavenContent { snapshotsOnly() }
+	}
 	mavenCentral()
-	 maven {
+	maven {
         url = uri("https://maven.bkaw.ca/repository/maven-public/")
     }
 }
@@ -27,6 +30,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-security")
 	implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
 	implementation("ca.bkaw.mch:mch:${property("mchVersion")}")
+	implementation("ca.bkaw.mch:mch-viewer-standalone:${property("mchViewerStandaloneVersion")}")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")

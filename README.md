@@ -26,6 +26,15 @@ The application is available at http://localhost:6248/ on the same machine. Chan
 
 To upgrade, run `docker compose pull && docker compose up -d`.
 
+### Viewing repositories in-game (mch viewer)
+Mch Hub runs mch viewer, a Minecraft server where players choose a repository
+and a commit, and then see the world as it was in that commit. Join it on port
+`25565`, or the port set as `MCH_VIEWER_PORT` in `.env`. The port must be open
+in the firewall for others to join.
+
+Cached game data is stored in the `minecraft-data` folder, with one folder per
+Minecraft version. Those can be deleted to save space, and are generated again after a restart.
+
 ### Repositories in multiple places
 `REPOS_DIR` is available inside the container as `/data/repos`. To use more folders, such as
 a network drive, add them under `volumes` for `backend` in `docker-compose.yml`. There is a
@@ -75,7 +84,7 @@ docker compose -f docker-compose.yml -f docker-compose.build.yml up --build
 - File Manager: [Alvinn8/ftp-client](https://github.com/Alvinn8/ftp-client)
 
 ## Local development
-Run the **frontend and backend on your host**, but keep **Postgres + file-manager (frontend+backend)** in Docker.
+Run the frontend and backend on your host, but keep Postgres and file-manager (frontend+backend) in Docker.
 
 ### 1) Start Docker-only dependencies
 Use the dedicated dev compose file:
@@ -89,8 +98,6 @@ This starts:
 - File-manager backend on `localhost:8081`
 - File-manager frontend on `localhost:9000`
 
-> macOS/Windows: `host.docker.internal` works by default.
-
 ### 2) Run the backend on your host
 From `backend/`:
 
@@ -99,7 +106,8 @@ From `backend/`:
 ```
 
 Backend runs on `http://localhost:8080` and connects to Postgres on `localhost:5432`.
-An empty database is filled with demo data.
+An empty database is filled with demo data. Mch viewer runs on `localhost:25565`. Set
+`MCH_VIEWER_PORT` to use another port, or `MCH_VIEWER_ENABLED=false` to not start it.
 
 ### 3) Run the frontend on your host
 From `frontend/`:

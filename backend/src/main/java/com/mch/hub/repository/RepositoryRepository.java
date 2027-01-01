@@ -3,6 +3,7 @@ package com.mch.hub.repository;
 import com.mch.hub.domain.OrganizationEntity;
 import com.mch.hub.domain.RepositoryEntity;
 import com.mch.hub.domain.UserEntity;
+import com.mch.hub.domain.Visibility;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -17,6 +18,9 @@ public interface RepositoryRepository extends JpaRepository<RepositoryEntity, UU
     @Query("SELECT r FROM RepositoryEntity r LEFT JOIN FETCH r.ownerOrganization WHERE r.ownerOrganization = :ownerOrganization")
     List<RepositoryEntity> findByOwnerOrganization(@Param("ownerOrganization") OrganizationEntity ownerOrganization);
     
+    @Query("SELECT r FROM RepositoryEntity r LEFT JOIN FETCH r.ownerUser LEFT JOIN FETCH r.ownerOrganization WHERE r.visibility = :visibility ORDER BY r.createdAt")
+    List<RepositoryEntity> findByVisibility(@Param("visibility") Visibility visibility);
+
     @Query("SELECT r FROM RepositoryEntity r LEFT JOIN FETCH r.ownerUser u WHERE LOWER(u.username) = LOWER(:username) AND LOWER(r.name) = LOWER(:name)")
     Optional<RepositoryEntity> findByOwnerUserUsernameIgnoreCaseAndNameIgnoreCase(@Param("username") String username, @Param("name") String name);
     

@@ -14,5 +14,5 @@ WORKDIR /app
 COPY --from=build /app/build/libs/*.jar app.jar
 ARG APP_VERSION=dev
 ENV APP_VERSION=$APP_VERSION
-EXPOSE 8080
+EXPOSE 8080 25565
 ENTRYPOINT ["java","-jar","/app/app.jar"]

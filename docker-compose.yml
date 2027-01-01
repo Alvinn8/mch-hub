@@ -18,7 +18,11 @@ services:
       DB_URL: jdbc:postgresql://db:5432/mchhub
       DB_USERNAME: mchhub
       DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MCH_VIEWER_DATA_PATH: /data/mch-viewer
+    ports:
+      - "${MCH_VIEWER_PORT:-25565}:25565"
     volumes:
+      - ./minecraft-data:/data/mch-viewer
       - type: bind
         source: ${REPOS_DIR:?Set REPOS_DIR in .env}
         target: /data/repos
@@ -27,7 +31,7 @@ services:
           create_host_path: false
       # Repositories stored in more places? Add as many of these as you need:
       # - type: bind
-      #   source: /mnt/storage-box/mch
+      #   source: /mnt/storage-box/mch-repos
       #   target: /data/storage-box
       #   bind:
       #     create_host_path: false

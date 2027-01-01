@@ -21,4 +21,10 @@ spring:
 server:
   port: ${PORT:8080}
 
+mch-viewer:
+  enabled: ${MCH_VIEWER_ENABLED:true}
+  port: ${MCH_VIEWER_PORT:25565}
+  # The default is shared with the "mch view" command.
+  data-path: ${MCH_VIEWER_DATA_PATH:${user.home}/.local/share/mch/minecraft-data}
+
 mchHubVersion: ${APP_VERSION:dev}

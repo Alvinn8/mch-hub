@@ -51,6 +51,14 @@ public class RepositoryService {
             .toList();
     }
 
+    /**
+     * List the repositories of all users and organizations that anyone can view without a
+     * password, oldest first.
+     */
+    public List<RepositoryEntity> listPublicEntities() {
+        return repositoryRepository.findByVisibility(Visibility.PUBLIC);
+    }
+
     public RepositoryEntity getEntityByUserAndName(String username, String repoName) {
         return repositoryRepository.findByOwnerUserUsernameIgnoreCaseAndNameIgnoreCase(username, repoName)
             .orElseThrow(() -> new ResourceNotFoundException("Repository not found"));
